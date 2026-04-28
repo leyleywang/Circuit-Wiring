@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电路闯关 - Circuit Wiring</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 游戏标题 -->
+    <header class="game-header">
+        <h1 class="neon-text">电路闯关</h1>
+        <p class="game-subtitle">CIRCUIT WIRING</p>
+    </header>
+
+    <!-- 游戏主容器 -->
+    <main class="game-container">
+        <!-- 关卡选择面板 -->
+        <section class="level-panel">
+            <div class="level-info">
+                <span class="current-level">关卡: <span id="levelNumber">1</span></span>
+                <span class="level-name" id="levelName">入门训练</span>
+            </div>
+            <div class="level-controls">
+                <button class="level-btn" id="prevLevel" disabled>
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                    上一关
+                </button>
+                <button class="level-btn" id="levelSelect">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                    </svg>
+                    关卡选择
+                </button>
+                <button class="level-btn" id="nextLevel">
+                    下一关
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- 游戏区域 -->
+        <div class="game-area">
+            <!-- 元件工具栏 -->
+            <section class="component-toolbar">
+                <h3 class="toolbar-title">元件库</h3>
+                <div class="components-grid" id="componentsGrid">
+                    <!-- 元件将通过 JS 动态添加 -->
+                </div>
+                <div class="tool-controls">
+                    <button class="tool-btn" id="resetBtn">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                            <path d="M3 3v5h5"/>
+                        </svg>
+                        重置
+                    </button>
+                    <button class="tool-btn" id="checkBtn">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22,4 12,14.01 9,11.01"/>
+                        </svg>
+                        检测电路
+                    </button>
+                </div>
+            </section>
+
+            <!-- 游戏网格 -->
+            <section class="grid-container">
+                <div class="grid-wrapper">
+                    <div class="grid" id="gameGrid">
+                        <!-- 网格将通过 JS 动态生成 -->
+                    </div>
+                </div>
+                
+                <!-- 状态指示器 -->
+                <div class="status-indicators">
+                    <div class="status-item">
+                        <span class="status-label">电源状态:</span>
+                        <span class="status-value" id="powerStatus">
+                            <span class="status-dot"></span>
+                            <span class="status-text">待机</span>
+                        </span>
+                    </div>
+                    <div class="status-item" id="timerDisplay" style="display: none;">
+                        <span class="status-label">剩余时间:</span>
+                        <span class="status-value" id="timerStatus">
+                            <span class="status-dot timer-dot"></span>
+                            <span class="status-text" id="timerText">0s</span>
+                        </span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 关卡选择模态框 -->
+    <div class="modal" id="levelModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">选择关卡</h2>
+                <button class="modal-close" id="closeModal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="level-grid" id="levelGrid">
+                    <!-- 关卡按钮将通过 JS 动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 特效容器 -->
+    <div class="effects-container" id="effectsContainer">
+        <!-- 火花、震动等特效将在这里添加 -->
+    </div>
+
+    <!-- 成功提示 -->
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-content">
+            <div class="success-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <polyline points="20,6 9,17 4,12"/>
+                </svg>
+            </div>
+            <h2 class="success-title">电路连通成功!</h2>
+            <p class="success-message" id="successMessage">恭喜你完成了当前关卡</p>
+            <div class="success-buttons">
+                <button class="success-btn" id="selectLevelBtn" style="display: none;">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                    </svg>
+                    选择关卡
+                </button>
+                <button class="success-btn" id="nextLevelBtn">进入下一关</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
