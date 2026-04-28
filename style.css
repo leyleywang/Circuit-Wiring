@@ -1,0 +1,1304 @@
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0e17;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #00ffff, #0080ff);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #00e5ff, #0099ff);
+}
+
+/* 基础样式 */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0a0e17;
+    color: #e0e0e0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 电路板背景效果 */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.02) 1px, transparent 1px),
+        radial-gradient(circle at 50% 50%, rgba(0, 255, 255, 0.01) 1px, transparent 1px);
+    background-size: 
+        40px 40px,
+        40px 40px,
+        10px 10px;
+    z-index: -1;
+    animation: circuitPulse 10s infinite ease-in-out;
+}
+
+@keyframes circuitPulse {
+    0%, 100% {
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* 霓虹文字效果 */
+.neon-text {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #00ffff;
+    text-shadow: 
+        0 0 5px #00ffff,
+        0 0 10px #00ffff,
+        0 0 20px #00ffff,
+        0 0 40px #0080ff,
+        0 0 80px #0080ff;
+    animation: neonFlicker 3s infinite alternate;
+    margin-bottom: 0.5rem;
+}
+
+@keyframes neonFlicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        text-shadow: 
+            0 0 5px #00ffff,
+            0 0 10px #00ffff,
+            0 0 20px #00ffff,
+            0 0 40px #0080ff,
+            0 0 80px #0080ff;
+        opacity: 1;
+    }
+    20%, 24%, 55% {
+        text-shadow: none;
+        opacity: 0.6;
+    }
+}
+
+/* 游戏标题 */
+.game-header {
+    text-align: center;
+    padding: 2rem 0 1rem;
+    position: relative;
+}
+
+.game-subtitle {
+    font-size: 1rem;
+    color: #888;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+/* 游戏主容器 */
+.game-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1rem 2rem;
+}
+
+/* 关卡面板 */
+.level-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: rgba(10, 14, 23, 0.8);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+    box-shadow: 
+        0 4px 20px rgba(0, 255, 255, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.level-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.current-level {
+    font-size: 1.2rem;
+    color: #00ffff;
+    font-weight: bold;
+}
+
+.level-name {
+    font-size: 0.9rem;
+    color: #aaa;
+    padding-left: 0.5rem;
+    border-left: 2px solid #00ffff;
+}
+
+.level-controls {
+    display: flex;
+    gap: 1rem;
+}
+
+.level-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    background: rgba(0, 255, 255, 0.1);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    border-radius: 6px;
+    color: #00ffff;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.level-btn:hover:not(:disabled) {
+    background: rgba(0, 255, 255, 0.2);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.level-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* 游戏区域 */
+.game-area {
+    display: flex;
+    gap: 2rem;
+    min-height: 600px;
+}
+
+/* 元件工具栏 */
+.component-toolbar {
+    width: 280px;
+    background: rgba(10, 14, 23, 0.9);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 1.5rem;
+    backdrop-filter: blur(10px);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    flex-shrink: 0;
+}
+
+.toolbar-title {
+    font-size: 1.1rem;
+    color: #00ffff;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.toolbar-title::before {
+    content: '';
+    width: 4px;
+    height: 20px;
+    background: linear-gradient(180deg, #00ffff, #0080ff);
+    border-radius: 2px;
+}
+
+.components-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.component-item {
+    background: rgba(0, 255, 255, 0.05);
+    border: 2px solid rgba(0, 255, 255, 0.3);
+    border-radius: 8px;
+    padding: 1rem;
+    cursor: grab;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    min-height: 90px;
+}
+
+.component-item:hover {
+    border-color: #00ffff;
+    background: rgba(0, 255, 255, 0.1);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+    transform: translateY(-3px);
+}
+
+.component-item:active {
+    cursor: grabbing;
+}
+
+.component-item.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    border-style: dashed;
+}
+
+.component-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.component-icon svg {
+    width: 100%;
+    height: 100%;
+    stroke: #00ffff;
+    fill: none;
+}
+
+.component-name {
+    font-size: 0.8rem;
+    color: #aaa;
+    text-align: center;
+}
+
+.component-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: linear-gradient(135deg, #00ffff, #0080ff);
+    color: #0a0e17;
+    font-size: 0.75rem;
+    font-weight: bold;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.tool-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.tool-btn {
+    padding: 0.8rem 1.2rem;
+    background: rgba(0, 255, 255, 0.1);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    border-radius: 6px;
+    color: #00ffff;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.tool-btn:hover {
+    background: rgba(0, 255, 255, 0.2);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.tool-btn#checkBtn {
+    background: linear-gradient(135deg, rgba(0, 255, 0, 0.1), rgba(0, 128, 0, 0.1));
+    border-color: rgba(0, 255, 0, 0.4);
+    color: #00ff80;
+}
+
+.tool-btn#checkBtn:hover {
+    background: linear-gradient(135deg, rgba(0, 255, 0, 0.2), rgba(0, 128, 0, 0.2));
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+}
+
+/* 网格容器 */
+.grid-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.grid-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 14, 23, 0.8);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.grid-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+    pointer-events: none;
+}
+
+.grid {
+    display: grid;
+    gap: 2px;
+    background: rgba(0, 255, 255, 0.1);
+    border: 2px solid rgba(0, 255, 255, 0.3);
+    border-radius: 4px;
+    padding: 2px;
+    position: relative;
+    z-index: 1;
+}
+
+.grid-cell {
+    width: 60px;
+    height: 60px;
+    background: rgba(10, 14, 23, 0.9);
+    border: 1px solid rgba(0, 255, 255, 0.15);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.grid-cell:hover:not(.fixed) {
+    background: rgba(0, 255, 255, 0.08);
+    border-color: rgba(0, 255, 255, 0.4);
+}
+
+.grid-cell.drag-over {
+    background: rgba(0, 255, 255, 0.15);
+    border-color: #00ffff;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.grid-cell.fixed {
+    cursor: default;
+    border-style: solid;
+}
+
+.grid-cell.has-component {
+    border-color: rgba(0, 255, 255, 0.5);
+}
+
+.grid-cell.powered {
+    animation: cellPowered 0.5s ease-out;
+}
+
+@keyframes cellPowered {
+    0% {
+        box-shadow: inset 0 0 0 0 rgba(0, 255, 255, 0.5);
+    }
+    50% {
+        box-shadow: inset 0 0 30px 0 rgba(0, 255, 255, 0.5);
+    }
+    100% {
+        box-shadow: inset 0 0 0 0 rgba(0, 255, 255, 0.5);
+    }
+}
+
+/* 电源样式 */
+.power-source {
+    position: relative;
+}
+
+.power-source::before {
+    content: '+';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ff4444;
+    text-shadow: 0 0 5px #ff4444;
+}
+
+.power-source::after {
+    content: '-';
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #4444ff;
+    text-shadow: 0 0 5px #4444ff;
+}
+
+.power-icon {
+    width: 45px;
+    height: 45px;
+}
+
+.power-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+}
+
+.power-icon .power-body {
+    stroke: #00ffff;
+    stroke-width: 2;
+}
+
+.power-icon .power-terminal {
+    stroke: #ff4444;
+    stroke-width: 3;
+}
+
+.power-icon .power-negative {
+    stroke: #4444ff;
+    stroke-width: 3;
+}
+
+/* 灯泡样式 */
+.light-bulb {
+    position: relative;
+}
+
+.bulb-icon {
+    width: 45px;
+    height: 45px;
+}
+
+.bulb-icon svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+}
+
+.bulb-icon .bulb-glass {
+    stroke: #aaa;
+    stroke-width: 2;
+}
+
+.bulb-icon .bulb-filament {
+    stroke: #888;
+    stroke-width: 1.5;
+}
+
+.light-bulb.lit .bulb-icon .bulb-glass {
+    stroke: #ffff00;
+    animation: bulbGlow 1s ease-in-out infinite alternate;
+}
+
+.light-bulb.lit .bulb-icon .bulb-filament {
+    stroke: #ffff00;
+    animation: filamentGlow 1s ease-in-out infinite alternate;
+}
+
+@keyframes bulbGlow {
+    0% {
+        filter: drop-shadow(0 0 5px #ffff00);
+    }
+    100% {
+        filter: drop-shadow(0 0 20px #ffff00) drop-shadow(0 0 40px #ffaa00);
+    }
+}
+
+@keyframes filamentGlow {
+    0% {
+        opacity: 0.7;
+    }
+    100% {
+        opacity: 1;
+        stroke: #ffffff;
+    }
+}
+
+.light-bulb.lit::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, rgba(255, 255, 0, 0.6) 0%, rgba(255, 170, 0, 0.3) 30%, transparent 70%);
+    border-radius: 50%;
+    animation: lightPulse 1.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes lightPulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 1;
+    }
+}
+
+/* 电阻样式 */
+.resistor {
+    width: 50px;
+    height: 20px;
+    background: linear-gradient(90deg, 
+        #666 0%, #666 10%, 
+        #ff4444 10%, #ff4444 25%, 
+        #666 25%, #666 35%, 
+        #00ff00 35%, #00ff00 50%, 
+        #666 50%, #666 60%, 
+        #ffff00 60%, #ffff00 75%, 
+        #666 75%, #666 85%, 
+        #ff00ff 85%, #ff00ff 100%
+    );
+    border-radius: 3px;
+    position: relative;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.resistor::before,
+.resistor::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 3px;
+    background: #888;
+}
+
+.resistor::before {
+    left: -8px;
+}
+
+.resistor::after {
+    right: -8px;
+}
+
+/* 导线样式 */
+.wire {
+    width: 40px;
+    height: 6px;
+    background: linear-gradient(180deg, #444, #222);
+    border-radius: 3px;
+    position: relative;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.wire::before {
+    content: '';
+    position: absolute;
+    top: 1px;
+    left: 2px;
+    right: 2px;
+    height: 2px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent);
+    border-radius: 1px;
+}
+
+.wire.vertical {
+    width: 6px;
+    height: 40px;
+}
+
+.wire.vertical::before {
+    top: 2px;
+    left: 1px;
+    bottom: 2px;
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.3), transparent);
+}
+
+/* 开关样式 */
+.switch {
+    width: 50px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.switch-track {
+    width: 40px;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid #666;
+    border-radius: 10px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.switch-lever {
+    position: absolute;
+    top: -5px;
+    left: 5px;
+    width: 10px;
+    height: 30px;
+    background: linear-gradient(180deg, #888, #444);
+    border-radius: 5px;
+    transform-origin: bottom center;
+    transform: rotate(-30deg);
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.switch.on .switch-track {
+    background: rgba(0, 255, 255, 0.2);
+    border-color: #00ffff;
+}
+
+.switch.on .switch-lever {
+    left: auto;
+    right: 5px;
+    transform: rotate(30deg);
+    background: linear-gradient(180deg, #00ffff, #0080ff);
+}
+
+/* 二极管样式 */
+.diode {
+    width: 45px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.diode-body {
+    width: 30px;
+    height: 20px;
+    position: relative;
+}
+
+.diode-body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 20px solid #666;
+    transition: all 0.3s ease;
+}
+
+.diode-body::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    right: 0;
+    width: 4px;
+    height: 16px;
+    background: #666;
+    transition: all 0.3s ease;
+}
+
+.diode.active .diode-body::before {
+    border-left-color: #00ffff;
+    filter: drop-shadow(0 0 5px #00ffff);
+}
+
+.diode.active .diode-body::after {
+    background: #00ffff;
+    box-shadow: 0 0 5px #00ffff;
+}
+
+/* 限时节点样式 */
+.timer-node {
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 100, 100, 0.1);
+    border: 2px solid #ff4444;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    animation: timerPulse 1s ease-in-out infinite;
+}
+
+@keyframes timerPulse {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(255, 68, 68, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(255, 68, 68, 0.8);
+    }
+}
+
+.timer-node::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    border: 3px solid transparent;
+    border-top-color: #ff4444;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: timerSpin 3s linear infinite;
+}
+
+@keyframes timerSpin {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+.timer-text {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #ff4444;
+    text-shadow: 0 0 5px #ff4444;
+    z-index: 1;
+}
+
+/* 状态指示器 */
+.status-indicators {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(10, 14, 23, 0.8);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    border-radius: 8px;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-label {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.status-value {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    background: #666;
+    border-radius: 50%;
+    box-shadow: 0 0 5px rgba(102, 102, 102, 0.5);
+    transition: all 0.3s ease;
+}
+
+.status-dot.active {
+    background: #00ff80;
+    box-shadow: 0 0 15px rgba(0, 255, 128, 0.8);
+    animation: statusPulse 1.5s ease-in-out infinite;
+}
+
+.status-dot.error {
+    background: #ff4444;
+    box-shadow: 0 0 15px rgba(255, 68, 68, 0.8);
+    animation: statusError 0.5s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+@keyframes statusError {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0.8);
+    }
+}
+
+.timer-dot {
+    background: #ffaa00;
+    box-shadow: 0 0 10px rgba(255, 170, 0, 0.8);
+}
+
+.timer-dot.critical {
+    background: #ff4444;
+    animation: timerCritical 0.3s ease-in-out infinite;
+}
+
+@keyframes timerCritical {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+
+.status-text {
+    color: #e0e0e0;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* 模态框样式 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: rgba(10, 14, 23, 0.95);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    border-radius: 16px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow: hidden;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.modal-title {
+    font-size: 1.5rem;
+    color: #00ffff;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: #888;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+    background: rgba(255, 68, 68, 0.2);
+    color: #ff4444;
+}
+
+.modal-close svg {
+    width: 24px;
+    height: 24px;
+}
+
+.modal-body {
+    padding: 2rem;
+    overflow-y: auto;
+    max-height: 60vh;
+}
+
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 1rem;
+}
+
+.level-option {
+    aspect-ratio: 1;
+    background: rgba(0, 255, 255, 0.05);
+    border: 2px solid rgba(0, 255, 255, 0.3);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.level-option:hover:not(.locked) {
+    background: rgba(0, 255, 255, 0.15);
+    border-color: #00ffff;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    transform: translateY(-3px);
+}
+
+.level-option.completed {
+    border-color: #00ff80;
+    background: rgba(0, 255, 128, 0.1);
+}
+
+.level-option.locked {
+    opacity: 0.5;
+    cursor: not-allowed;
+    border-style: dashed;
+}
+
+.level-option.current {
+    border-color: #ffff00;
+    box-shadow: 0 0 20px rgba(255, 255, 0, 0.3);
+}
+
+.level-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #00ffff;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.level-option.completed .level-number {
+    color: #00ff80;
+}
+
+.level-option.locked .level-number {
+    color: #666;
+}
+
+.level-status {
+    font-size: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.level-status.completed {
+    color: #00ff80;
+}
+
+.level-status.locked {
+    color: #888;
+}
+
+/* 成功覆盖层 */
+.success-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1001;
+    backdrop-filter: blur(10px);
+}
+
+.success-overlay.active {
+    display: flex;
+    animation: overlayFadeIn 0.5s ease-out;
+}
+
+@keyframes overlayFadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.success-content {
+    text-align: center;
+    padding: 3rem;
+    background: rgba(10, 14, 23, 0.95);
+    border: 2px solid rgba(0, 255, 128, 0.5);
+    border-radius: 20px;
+    box-shadow: 
+        0 20px 60px rgba(0, 255, 128, 0.2),
+        0 0 40px rgba(0, 255, 128, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    animation: successPop 0.5s ease-out;
+}
+
+@keyframes successPop {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.success-icon {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 2rem;
+    background: rgba(0, 255, 128, 0.1);
+    border: 3px solid #00ff80;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: iconPulse 2s ease-in-out infinite;
+}
+
+@keyframes iconPulse {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(0, 255, 128, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(0, 255, 128, 0.8);
+    }
+}
+
+.success-icon svg {
+    width: 60px;
+    height: 60px;
+    stroke: #00ff80;
+    animation: checkmarkDraw 0.5s ease-out forwards;
+    stroke-dasharray: 30;
+    stroke-dashoffset: 30;
+}
+
+@keyframes checkmarkDraw {
+    0% {
+        stroke-dashoffset: 30;
+    }
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+.success-title {
+    font-size: 2rem;
+    color: #00ff80;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 20px rgba(0, 255, 128, 0.5);
+}
+
+.success-message {
+    font-size: 1.1rem;
+    color: #aaa;
+    margin-bottom: 2rem;
+}
+
+.success-btn {
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, rgba(0, 255, 128, 0.2), rgba(0, 128, 64, 0.2));
+    border: 2px solid rgba(0, 255, 128, 0.5);
+    border-radius: 8px;
+    color: #00ff80;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 10px rgba(0, 255, 128, 0.5);
+}
+
+.success-btn:hover {
+    background: linear-gradient(135deg, rgba(0, 255, 128, 0.3), rgba(0, 128, 64, 0.3));
+    box-shadow: 0 0 20px rgba(0, 255, 128, 0.5);
+    transform: translateY(-2px);
+}
+
+/* 特效容器 */
+.effects-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+}
+
+/* 火花特效 */
+.spark {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #ffff00;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: sparkFly 0.6s ease-out forwards;
+    box-shadow: 
+        0 0 6px #ffff00,
+        0 0 12px #ff8800,
+        0 0 18px #ff4400;
+}
+
+@keyframes sparkFly {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0) translateY(-50px);
+    }
+}
+
+/* 震动效果 */
+.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(5px);
+    }
+}
+
+/* 电流流动动画 */
+.current-flow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.current-particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #00ffff;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: currentMove 1.5s linear infinite;
+    box-shadow: 
+        0 0 4px #00ffff,
+        0 0 8px #0080ff;
+}
+
+@keyframes currentMove {
+    0% {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    20% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(10px);
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .game-area {
+        flex-direction: column;
+    }
+    
+    .component-toolbar {
+        width: 100%;
+    }
+    
+    .components-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .neon-text {
+        font-size: 2rem;
+    }
+    
+    .level-panel {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: stretch;
+    }
+    
+    .level-controls {
+        justify-content: center;
+    }
+    
+    .grid-cell {
+        width: 50px;
+        height: 50px;
+    }
+}
