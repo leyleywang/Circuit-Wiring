@@ -121,17 +121,19 @@ const CircuitGame = (function() {
         },
         {
             name: "限时挑战",
-            description: "在限时内完成电路连接",
-            rows: 5,
-            cols: 7,
-            power: { row: 2, col: 0 },
-            bulb: { row: 2, col: 6 },
+            description: "在限时内完成复杂电路连接",
+            rows: 6,
+            cols: 8,
+            power: { row: 0, col: 3 },
+            bulb: { row: 5, col: 4 },
             fixedComponents: [],
             availableComponents: {
-                wire: 6
+                wire: 10,
+                switch: 1,
+                resistor: 1
             },
             hasTimer: true,
-            timeLimit: 15
+            timeLimit: 20
         },
         {
             name: "双重限时",
@@ -224,6 +226,7 @@ const CircuitGame = (function() {
         levelGrid: document.getElementById('levelGrid'),
         successOverlay: document.getElementById('successOverlay'),
         nextLevelBtn: document.getElementById('nextLevelBtn'),
+        selectLevelBtn: document.getElementById('selectLevelBtn'),
         successMessage: document.getElementById('successMessage'),
         powerStatus: document.getElementById('powerStatus'),
         timerDisplay: document.getElementById('timerDisplay'),
@@ -277,12 +280,28 @@ const CircuitGame = (function() {
         elements.resetBtn.addEventListener('click', resetLevel);
         elements.checkBtn.addEventListener('click', checkCircuit);
 
-        // 成功界面
+        // 成功界面 - 点击背景关闭
+        elements.successOverlay.addEventListener('click', (e) => {
+            if (e.target === elements.successOverlay) {
+                elements.successOverlay.classList.remove('active');
+            }
+        });
+
+        // 成功界面 - 下一关按钮
         elements.nextLevelBtn.addEventListener('click', () => {
             elements.successOverlay.classList.remove('active');
             if (state.currentLevel < state.maxLevel) {
                 navigateLevel(1);
+            } else {
+                // 完成所有关卡后，"再玩一次"当前关卡
+                resetLevel();
             }
+        });
+
+        // 成功界面 - 选择关卡按钮
+        elements.selectLevelBtn.addEventListener('click', () => {
+            elements.successOverlay.classList.remove('active');
+            openLevelModal();
         });
 
         // 键盘事件
@@ -793,12 +812,25 @@ const CircuitGame = (function() {
             const level = levels[state.currentLevel - 1];
             elements.successMessage.textContent = `恭喜你完成了关卡 ${state.currentLevel}: ${level.name}`;
             
+            // 重置按钮样式
+            elements.nextLevelBtn.classList.remove('secondary');
+            elements.selectLevelBtn.classList.remove('secondary');
+            
             if (state.currentLevel >= state.maxLevel) {
-                elements.nextLevelBtn.textContent = '完成游戏!';
-                elements.nextLevelBtn.style.display = 'none';
+                // 完成所有关卡
+                elements.successMessage.textContent = `🎉 恭喜你完成了全部 ${state.maxLevel} 个关卡！`;
+                elements.nextLevelBtn.textContent = '再玩一次';
+                elements.nextLevelBtn.style.display = 'inline-flex';
+                elements.nextLevelBtn.classList.add('secondary');
+                elements.selectLevelBtn.textContent = '选择关卡';
+                elements.selectLevelBtn.style.display = 'inline-flex';
             } else {
+                // 还有下一关
                 elements.nextLevelBtn.textContent = '进入下一关';
-                elements.nextLevelBtn.style.display = 'inline-block';
+                elements.nextLevelBtn.style.display = 'inline-flex';
+                elements.selectLevelBtn.textContent = '选择关卡';
+                elements.selectLevelBtn.style.display = 'inline-flex';
+                elements.selectLevelBtn.classList.add('secondary');
             }
             
             elements.successOverlay.classList.add('active');

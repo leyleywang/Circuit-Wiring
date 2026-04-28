@@ -1149,23 +1149,44 @@ body::before {
     margin-bottom: 2rem;
 }
 
+.success-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
 .success-btn {
-    padding: 1rem 2.5rem;
+    padding: 1rem 2rem;
     background: linear-gradient(135deg, rgba(0, 255, 128, 0.2), rgba(0, 128, 64, 0.2));
     border: 2px solid rgba(0, 255, 128, 0.5);
     border-radius: 8px;
     color: #00ff80;
-    font-size: 1.1rem;
+    font-size: 1rem;
     font-weight: bold;
     cursor: pointer;
     transition: all 0.3s ease;
     text-shadow: 0 0 10px rgba(0, 255, 128, 0.5);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 .success-btn:hover {
     background: linear-gradient(135deg, rgba(0, 255, 128, 0.3), rgba(0, 128, 64, 0.3));
     box-shadow: 0 0 20px rgba(0, 255, 128, 0.5);
     transform: translateY(-2px);
+}
+
+.success-btn.secondary {
+    background: linear-gradient(135deg, rgba(0, 255, 255, 0.1), rgba(0, 128, 255, 0.1));
+    border-color: rgba(0, 255, 255, 0.5);
+    color: #00ffff;
+}
+
+.success-btn.secondary:hover {
+    background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(0, 128, 255, 0.2));
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
 }
 
 /* 特效容器 */
